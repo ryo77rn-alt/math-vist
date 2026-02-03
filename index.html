@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة ورشة نافس</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #0f172a; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow-x: hidden; }
+        .hidden-screen { display: none !important; }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .credit-card {
+            width: 350px;
+            height: 210px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(234, 179, 8, 0.4);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <div id="screen-welcome" class="w-full max-w-md px-6 text-center fade-in">
+        <div class="mb-8">
+            <h1 class="text-2xl font-black text-blue-100 mb-4 leading-tight">
+                أهلاً بكِ في ورشة<br>
+                <span class="text-yellow-500">(من الورقة إلى الواقع)</span>
+            </h1>
+            <div class="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-2xl shadow-xl">
+                <p class="text-lg leading-relaxed text-gray-200">
+                    "وجودكِ معنا يجعل المعادلة <span class="text-yellow-500 font-bold">صحيحة</span>،<br>
+                    أنتِ <span class="text-yellow-500 font-bold">القيمة المضافة</span> لنجاحنا."
+                </p>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <label class="block text-right text-sm text-gray-400 mr-2">الرجاء إدخال الاسم الكريم:</label>
+            <input type="text" id="guestNameInput" placeholder="اكتبي اسمكِ هنا..." 
+                class="w-full p-4 rounded-xl text-right text-slate-900 font-bold border-2 border-transparent focus:border-yellow-500 outline-none transition-all">
+            <button onclick="generateCard()" 
+                class="w-full bg-yellow-500 hover:bg-yellow-400 text-slate-900 font-black py-4 rounded-xl transition-all shadow-lg text-lg">
+                إصدار بطاقتي
+            </button>
+        </div>
+    </div>
+
+    <div id="screen-card" class="hidden-screen flex-col items-center justify-center w-full px-4 fade-in">
+        <h2 class="text-xl font-bold mb-6 text-green-400">تم تفعيل العضوية بنجاح</h2>
+        
+        <div class="credit-card">
+            <div class="flex justify-between items-start">
+                <div>
+                    <div class="text-yellow-500 font-black italic text-2xl tracking-tighter">NAFIS</div>
+                    <div class="text-[8px] text-gray-400 tracking-widest uppercase">Platinum Member</div>
+                </div>
+                <i class="fa-solid fa-wifi text-gray-600 rotate-90 text-2xl"></i>
+            </div>
+
+            <div class="w-12 h-9 bg-gradient-to-br from-yellow-200 to-yellow-600 rounded-md border border-yellow-700 mt-2"></div>
+
+            <div class="text-white text-xl font-mono tracking-[4px] text-center my-2" dir="ltr">
+                2026 1447 2030
+            </div>
+
+            <div class="flex justify-between items-end border-t border-white/10 pt-3">
+                <div class="flex-1">
+                    <div class="text-[9px] text-gray-500 uppercase mb-1">اسم العضوة</div>
+                    <div id="cardHolderName" class="text-yellow-400 font-bold text-xl">
+                        </div>
+                </div>
+                <div class="text-left">
+                    <div class="text-[9px] text-gray-500 uppercase mb-1">الرصيد</div>
+                    <div class="text-white font-bold text-sm">∞ MATH</div>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="location.reload()" class="mt-10 text-gray-500 hover:text-white underline text-sm">إصدار بطاقة أخرى</button>
+    </div>
+
+    <script>
+        // حفظ واسترجاع الاسم من الذاكرة
+        window.onload = function() {
+            const saved = localStorage.getItem('nafis_user_name');
+            if (saved) document.getElementById('guestNameInput').value = saved;
+        };
+
+        function generateCard() {
+            const name = document.getElementById('guestNameInput').value.trim();
+            if (!name) {
+                alert('فضلاً اكتبي اسمكِ أولاً');
+                return;
+            }
+
+            // تخزين الاسم عشان ما يطير
+            localStorage.setItem('nafis_user_name', name);
+
+            document.getElementById('screen-welcome').classList.add('hidden-screen');
+            document.getElementById('screen-card').classList.remove('hidden-screen');
+            document.getElementById('screen-card').style.display = 'flex';
+            
+            // وضع الاسم في قلب البطاقة
+            document.getElementById('cardHolderName').textContent = name;
+        }
+    </script>
+</body>
+</html>
